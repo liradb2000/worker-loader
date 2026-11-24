@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### 4.0.1 (2026-11-24)
+
+
+### Bug Fixes
+
+* `loader-utils` and `schema-utils` are runtime dependencies again (4.0.0 listed them as devDependencies, so the published package declared none): with `loader-utils@3` hoisted next to it — e.g. by `@design-express/node-scripts@3` — the loader failed with `(0, _loaderUtils.getOptions) is not a function` (`getOptions` / `stringifyRequest` were removed in loader-utils 3)
+
 ### [3.1.1](https://github.com/webpack-contrib/worker-loader/compare/v3.1.0...v3.1.1) (2025-03-11)
 
 ## [3.1.0](https://github.com/webpack-contrib/worker-loader/compare/v3.0.8...v3.1.0) (2024-08-28)

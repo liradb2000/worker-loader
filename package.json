@@ -1,6 +1,6 @@
 {
   "name": "@liradb2000/worker-loader",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "description": "worker loader module for webpack",
   "license": "MIT",
   "repository": "webpack-contrib/worker-loader",
@@ -36,6 +36,10 @@
   "files": [
     "dist"
   ],
+  "dependencies": {
+    "loader-utils": "^2.0.4",
+    "schema-utils": "^4.3.3"
+  },
   "peerDependencies": {
     "webpack": "^4.0.0 || ^5.0.0"
   },
@@ -62,9 +66,7 @@
     "prettier": "^2.3.2",
     "puppeteer": "^7.0.4",
     "standard-version": "^9.3.1",
-    "webpack": "^5.105.3",
-    "loader-utils": "^2.0.4",
-    "schema-utils": "^4.3.3"
+    "webpack": "^5.105.3"
   },
   "keywords": [
     "webpack"
