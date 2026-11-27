@@ -21,7 +21,7 @@ export default function runAsChild(
 
       let workerSource = compilation.assets[workerFilename].source();
 
-      if (options.inline === "no-fallback") {
+      if (options.inline === "no-fallback" && options.forceInline !== "url") {
         // eslint-disable-next-line no-underscore-dangle, no-param-reassign
         delete loaderContext._compilation.assets[workerFilename];
 

@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 4.1.0 (2026-11-27)
+
+
+### Features
+
+* `forceInline: "url"`: the BLOB worker only loads the emitted worker file (`importScripts(url)`, or `import url` for module workers) instead of inlining its source — a page can then start workers whose files are served from another origin (e.g. a development build loaded into a VS Code webview) without carrying every worker bundle as a string inside the main bundle; the worker file is kept even with `inline: "no-fallback"`; a page whose workers cannot load that origin either can provide the script: `self.__workerLoaderSource__(url)` returns its source text (used instead of the loader) or undefined
+
 ### 4.0.1 (2026-11-24)
 
 

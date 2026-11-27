@@ -1,6 +1,6 @@
 {
   "name": "@liradb2000/worker-loader",
-  "version": "4.0.1",
+  "version": "4.1.0",
   "description": "worker loader module for webpack",
   "license": "MIT",
   "repository": "webpack-contrib/worker-loader",

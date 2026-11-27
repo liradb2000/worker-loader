@@ -63,8 +63,8 @@
       "link": "https://github.com/webpack-contrib/worker-loader#inline"
     },
     "forceInline": {
-      "type": "boolean",
-      "description": "set inline mode force",
+      "anyOf": [{ "type": "boolean" }, { "enum": ["url"] }],
+      "description": "Always create the worker from a BLOB: true inlines the worker's source; \"url\" inlines only a loader of the emitted worker file (importScripts / import) — for builds served from another origin than the page, without inlining large worker bundles",
       "link": ""
     },
     "esModule": {

@@ -45,6 +45,33 @@ function workerGenerator(loaderContext, workerFilename, workerSource, options) {
   } else {
     ({ type: workerConstructor, options: workerOptions } = options.worker);
   }
+  if (options.forceInline === "url") {
+    // A BLOB worker whose only code loads the emitted worker file: a page cannot start a worker from a script of
+    // another origin (Worker() refuses it), but the worker can load that script — importScripts (classic) or import
+    // (module, needs CORS). The file must be emitted: inline "fallback" (the default) keeps it.
+    const InlineWorkerPath = stringifyRequest(
+      loaderContext,
+      `!!${require.resolve("./runtime/inline.js")}`
+    );
+    const isModule = workerOptions && workerOptions.type === "module";
+    const loader = isModule
+      ? '"import " + JSON.stringify(url) + ";"'
+      : '"importScripts(" + JSON.stringify(url) + ");"';
+
+    // A page whose workers cannot load scripts from that origin either (a VS Code webview: only the page reaches its
+    // resource URLs) can hand over the script itself: self.__workerLoaderSource__(url) → source text, or undefined.
+    return `import worker from ${InlineWorkerPath};
+    export default function() {
+      var url = new URL(__webpack_public_path__ + ${JSON.stringify(
+        workerFilename
+      )}, self.location.href).href;
+      var source = typeof self.__workerLoaderSource__ === "function" ? self.__workerLoaderSource__(url) : undefined;
+      return worker(source != null ? source : ${loader}, '${workerConstructor}', ${JSON.stringify(
+      workerOptions
+    )}, url);
+}\n`;
+  }
+
   if (options.forceInline) {
     const InlineWorkerPath = stringifyRequest(
       loaderContext,
